@@ -3,11 +3,11 @@ import React from 'react';
 const AvisoLegal = () => {
   return (
     <div className="max-w-5xl mx-auto px-6 py-20 text-slate-900 leading-relaxed space-y-12 font-medium">
-      <h1 className="text-4xl font-black text-[#0F2942] text-center">Aviso Legal</h1>
+      <h1 className="text-4xl font-black text-[#1D1D1B] text-center">Aviso Legal</h1>
 
       {/* SECCIÓN 1 */}
       <section className="space-y-4">
-        <h2 className="text-2xl font-black text-[#0F2942]">Información general</h2>
+        <h2 className="text-2xl font-black text-[#1D1D1B]">Información general</h2>
         <p>Gracias por visitar nuestra web. Esperamos que disfrutes navegando por ella y conociendo el detalle de nuestros productos y servicios.</p>
         <p>En cumplimiento del deber de información contemplado en la normativa vigente sobre Servicios de la Sociedad de la Información y del Comercio Electrónico. Te recomendamos que leas atentamente las presentes condiciones antes de que comiences con su uso.</p>
         <p>

@@ -2,10 +2,148 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>AudioMurcia - Centro Auditivo en Las Torres de Cotillas</title>
-    <meta name="description" content="Centro Auditivo independiente en Las Torres de Cotillas, Murcia. Especialistas en audífonos Phonak, revisiones auditivas completas y 30 días de prueba en casa sin compromiso." />
+
+    <!-- Favicon adaptativo: oscuro en modo claro y blanco en modo noche -->
+    <link rel="icon" type="image/png" href="/images/favicon-light.png" media="(prefers-color-scheme: light)" />
+    <link rel="icon" type="image/png" href="/images/favicon-dark.png" media="(prefers-color-scheme: dark)" />
+    <link rel="apple-touch-icon" href="/images/favicon-light.png" />
+
+    <!-- SEO & GEO principal -->
+    <title>AudioMurcia | Centro Auditivo en Las Torres de Cotillas</title>
+    <meta
+      name="description"
+      content="Centro auditivo independiente en Las Torres de Cotillas, Murcia. Revisión auditiva, audífonos Phonak Audéo E con 30 días de prueba en casa y tapones a medida."
+    />
+    <meta name="robots" content="index, follow" />
+
+    <!-- OpenGraph y tarjetas sociales -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:site_name" content="Centro Auditivo AudioMurcia" />
+    <meta property="og:title" content="AudioMurcia | Centro Auditivo en Las Torres de Cotillas" />
+    <meta
+      property="og:description"
+      content="Gabinete audiológico independiente en Las Torres de Cotillas, Murcia. Especialistas en audífonos recargables Phonak Audéo E, pruebas auditivas y tapones a medida."
+    />
+    <meta property="og:image" content="/images/fachada-audiomurcia.jpeg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AudioMurcia | Centro Auditivo en Las Torres de Cotillas" />
+    <meta
+      name="twitter:description"
+      content="Centro auditivo independiente en Las Torres de Cotillas, Murcia. Audífonos Phonak Audéo E con 30 días de prueba en casa."
+    />
+
+    <!-- Tipografía limpia y de alta legibilidad -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Datos estructurados Schema.org para SEO local y GEO -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": ["MedicalBusiness", "LocalBusiness"],
+        "name": "Centro Auditivo AudioMurcia",
+        "alternateName": "Gabinete Audiológico AudioMurcia",
+        "description": "Centro auditivo independiente en Las Torres de Cotillas, Murcia. Especialistas en exploración audiológica, adaptación de audífonos recargables Phonak Audéo E con 30 días de prueba en casa, tapones a medida y ayudas para televisión.",
+        "image": "/images/fachada-audiomurcia.jpeg",
+        "logo": "/images/isotipo-audiomurcia.png",
+        "telephone": "+34968022960",
+        "email": "audiomurcia@gmail.com",
+        "priceRange": "$$",
+        "medicalSpecialty": "Audiology",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Avenida Reyes Católicos, 27",
+          "postalCode": "30565",
+          "addressLocality": "Las Torres de Cotillas",
+          "addressRegion": "Murcia",
+          "addressCountry": "ES"
+        },
+        "areaServed": [
+          "Las Torres de Cotillas",
+          "Murcia",
+          "Molina de Segura",
+          "Alcantarilla",
+          "Ceutí",
+          "Lorquí",
+          "Alguazas"
+        ],
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday"],
+            "opens": "09:30",
+            "closes": "13:30"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday"],
+            "opens": "16:30",
+            "closes": "19:30"
+          }
+        ],
+        "contactPoint": [
+          {
+            "@type": "ContactPoint",
+            "telephone": "+34968022960",
+            "contactType": "customer service",
+            "areaServed": "ES",
+            "availableLanguage": "Spanish"
+          },
+          {
+            "@type": "ContactPoint",
+            "telephone": "+34611085841",
+            "contactType": "customer service",
+            "areaServed": "ES",
+            "availableLanguage": "Spanish"
+          }
+        ],
+        "memberOf": {
+          "@type": "Organization",
+          "name": "Red R.E.A.L.",
+          "url": "https://audiologiareal.com/"
+        },
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Servicios audiológicos en Las Torres de Cotillas",
+          "itemListElement": [
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Exploración audiológica completa"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Adaptación de audífonos Phonak Audéo E con 30 días de prueba en casa"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Tapones auditivos a medida para agua y descanso"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Ayudas auditivas inalámbricas para televisión"
+              }
+            }
+          ]
+        }
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

@@ -13,13 +13,13 @@ const ProductCard = ({ product, onView }) => {
       <div className="p-5 flex flex-col justify-between flex-grow">
         <div>
           <span className="text-xs font-black text-[#C2410C] uppercase tracking-wider">{product.category}</span>
-          <h3 className="text-lg font-black text-[#0F2942] mt-1">{product.name}</h3>
+          <h3 className="text-lg font-black text-[#1D1D1B] mt-1">{product.name}</h3>
           <p className="text-sm text-slate-800 mt-2 line-clamp-2 font-medium">{product.description}</p>
         </div>
         <button
           type="button"
           onClick={() => onView(product)}
-          className="mt-5 w-full inline-block bg-[#0F2942] hover:bg-slate-900 text-white text-sm font-black px-4 py-3 rounded-xl transition-colors text-center cursor-pointer shadow-xs"
+          className="mt-5 w-full inline-block bg-[#1D1D1B] hover:bg-neutral-800 text-white text-sm font-black px-4 py-3 rounded-xl transition-colors text-center cursor-pointer shadow-xs"
         >
           Ver más información
         </button>

@@ -1,10 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import { IconPhone, IconMobile, IconCalendar, IconRedReal } from './Icons';
+import { IconPhone, IconMobile, IconCalendar } from './Icons';
 
 function Header({ isLargeFont, onToggleFontSize }) {
   const [menuOpen, setMenuOpen] = useState(false);
 
-  // Cerrar menú con la tecla Escape para mejorar accesibilidad por teclado
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape' && menuOpen) {
@@ -24,263 +23,228 @@ function Header({ isLargeFont, onToggleFontSize }) {
   };
 
   return (
-    <header className="sticky top-0 left-0 w-full z-50 bg-white border-b-2 border-slate-300 shadow-sm">
-      {/* Barra superior con botones de accesibilidad y enlaces amplios */}
-      <div className="bg-[#0F2942] text-white py-2 px-3 sm:px-6 lg:px-8 text-xs sm:text-sm font-semibold">
-        <div className="w-full flex items-center justify-between gap-3">
-          {/* Horario y Gabinete */}
-          <div className="flex items-center gap-2">
-            <IconCalendar className="w-4 h-4 text-amber-400 shrink-0" aria-hidden="true" />
-            <span className="font-semibold text-white truncate text-xs sm:text-sm">
-              Las Torres de Cotillas • <strong className="text-amber-300 font-black">Lunes a Jueves</strong> <span className="text-amber-200">(Viernes cerrado)</span>
+    <header className="sticky top-0 left-0 w-full max-w-full overflow-x-clip z-50 bg-white border-b-2 border-neutral-200 shadow-sm">
+      {/* Barra superior informativa y accesibilidad */}
+      <div className="bg-[#1D1D1B] text-white py-1.5 px-3 sm:px-5 lg:px-6 text-xs sm:text-sm font-semibold">
+        <div className="w-full flex items-center justify-between gap-2 min-w-0">
+          <div className="flex items-center gap-2 min-w-0">
+            <IconCalendar className="w-4 h-4 text-[#E99229] shrink-0" aria-hidden="true" />
+            <span className="font-semibold text-white truncate">
+              Las Torres de Cotillas, Murcia — <strong className="text-[#E99229] font-extrabold">Lunes a Jueves</strong> (viernes cerrado)
             </span>
           </div>
 
-          {/* Opciones auxiliares: Letra grande y enlace Real con áreas de toque amplias (mínimo 44px) */}
-          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-            {/* Enlace directo a la Red R.E.A.L. */}
+          <div className="flex items-center gap-2 shrink-0">
             <a
               href="https://audiologiareal.com/"
               target="_blank"
               rel="noopener noreferrer"
-              className="cursor-pointer hidden sm:inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-white hover:text-amber-300 transition-colors px-3 py-2 min-h-[44px] rounded-lg hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
-              title="Visitar web oficial de Audiología Real"
+              className="cursor-pointer hidden md:inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-white hover:text-[#ADD4BB] transition-colors px-2.5 py-1.5 min-h-[40px] rounded-lg hover:bg-neutral-800 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E99229]"
+              title="Visitar la web de la Red R.E.A.L."
             >
-              <IconRedReal className="w-4 h-4 text-amber-300 shrink-0" aria-hidden="true" />
+              <img
+                src="/images/logo-red-real.png"
+                alt=""
+                aria-hidden="true"
+                className="w-5 h-5 rounded-full object-contain shrink-0"
+              />
               <span>Red R.E.A.L.</span>
-              <svg viewBox="0 0 20 20" fill="currentColor" className="w-3.5 h-3.5 text-amber-300" aria-hidden="true">
-                <path fillRule="evenodd" d="M5.22 14.78a.75.75 0 0 0 1.06 0l7.22-7.22v5.69a.75.75 0 0 0 1.5 0v-7.5a.75.75 0 0 0-.75-.75h-7.5a.75.75 0 0 0 0 1.5h5.69l-7.22 7.22a.75.75 0 0 0 0 1.06Z" clipRule="evenodd" />
-              </svg>
             </a>
 
-            {/* Botón para alternar tamaño de letra: Área táctil amplia y fácil de pulsar */}
             <button
               type="button"
               onClick={onToggleFontSize}
-              className={`cursor-pointer min-h-[44px] px-3.5 sm:px-4 py-2 rounded-full font-black text-xs sm:text-sm transition-all flex items-center gap-2 shadow-xs active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 ${
-                isLargeFont 
-                  ? 'bg-[#C2410C] text-white ring-2 ring-white' 
-                  : 'bg-slate-800 hover:bg-slate-700 text-white border border-slate-600'
+              className={`cursor-pointer min-h-[40px] px-3 py-1.5 rounded-lg font-extrabold text-xs sm:text-sm transition-colors flex items-center gap-1.5 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E99229] ${
+                isLargeFont
+                  ? 'bg-[#E99229] text-[#1D1D1B] ring-2 ring-white'
+                  : 'bg-neutral-800 hover:bg-neutral-700 text-white border border-neutral-600'
               }`}
-              aria-label={isLargeFont ? "Reducir tamaño de letra al tamaño normal" : "Aumentar tamaño de letra para facilitar lectura"}
-              title="Ajustar tamaño de letra para facilitar lectura"
+              aria-label={isLargeFont ? 'Reducir tamaño de letra al tamaño normal' : 'Aumentar tamaño de letra para facilitar la lectura'}
+              title="Ajustar tamaño de letra para facilitar la lectura"
             >
-              <span className="font-black text-sm sm:text-base leading-none">A{isLargeFont ? '−' : '+'}</span>
-              <span>{isLargeFont ? 'Normal' : 'Letra Grande'}</span>
+              <span className="font-extrabold leading-none">A{isLargeFont ? '−' : '+'}</span>
+              <span>{isLargeFont ? 'Normal' : 'Letra grande'}</span>
             </button>
           </div>
         </div>
       </div>
 
-      {/* Barra de Navegación Principal */}
-      <div className="w-full px-3 sm:px-6 lg:px-8 py-3.5 sm:py-4 flex justify-between items-center gap-4">
-        {/* Logotipo nítido con área táctil cómoda */}
-        <button 
+      {/* Barra de navegación principal a ancho completo sin desbordamiento */}
+      <div className="w-full px-3 sm:px-5 lg:px-6 py-2.5 sm:py-3 flex justify-between items-center gap-2 sm:gap-3 min-w-0">
+        <button
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          className="cursor-pointer flex items-center gap-3 text-[#0F2942] rounded-2xl p-2 min-h-[52px] text-left shrink-0 hover:bg-slate-50 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F2942]"
-          aria-label="AudioMurcia - Subir al inicio de la página"
+          className="cursor-pointer flex items-center gap-2.5 text-[#1D1D1B] rounded-xl px-1.5 py-1 min-h-[48px] text-left shrink-0 hover:bg-neutral-50 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D1D1B]"
+          aria-label="AudioMurcia, volver al inicio de la página"
         >
-          <span className="w-12 h-12 rounded-2xl bg-[#0F2942] flex items-center justify-center text-amber-400 shrink-0 shadow-sm" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" className="w-7 h-7">
-              <path d="M6 8.5a6 6 0 0 1 12 0c0 7-6 7.5-6 11.5" />
-              <path d="M10 8.5a2 2 0 1 1 4 0c0 2.5-2 3.5-2 5.5" />
-              <circle cx="12" cy="14" r="0.75" fill="currentColor" />
-            </svg>
+          <img
+            src="/images/isotipo-audiomurcia.png"
+            alt="Logotipo de AudioMurcia"
+            className="h-9 sm:h-10 w-auto object-contain shrink-0"
+          />
+          <span className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#1D1D1B] leading-none whitespace-nowrap">
+            Audio<span className="text-[#C2410C]">Murcia</span>
           </span>
-          <div className="flex flex-col">
-            <span className="text-2xl sm:text-3xl font-black tracking-tight text-[#0F2942] leading-none">
-              Audio<span className="text-[#C2410C]">murcia</span>
-            </span>
-            <span className="text-xs font-black text-slate-800 tracking-wide mt-1">Centro Auditivo</span>
-          </div>
         </button>
 
-        {/* Navegación para ordenador y pantallas táctiles grandes: Enlaces de al menos 48px de alto */}
-        <nav aria-label="Navegación principal" className="hidden lg:flex items-center gap-1.5 xl:gap-2.5 text-base font-black text-[#0F2942]">
-          <button 
+        {/* Navegación de escritorio activada en xl para evitar colisiones o desbordamiento */}
+        <nav aria-label="Navegación principal" className="hidden xl:flex items-center gap-1 text-sm font-bold text-[#1D1D1B] min-w-0">
+          <button
             type="button"
             onClick={() => scrollToSection('servicios')}
-            className="cursor-pointer min-h-[50px] px-4 py-3 rounded-2xl hover:bg-slate-100 hover:text-[#C2410C] active:bg-slate-200 transition-colors flex items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F2942]"
+            className="cursor-pointer min-h-[48px] px-3 py-2.5 rounded-xl hover:bg-neutral-100 hover:text-[#C2410C] active:bg-neutral-200 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D1D1B]"
           >
             Servicios
           </button>
-          <button 
+          <button
             type="button"
             onClick={() => scrollToSection('primera-visita')}
-            className="cursor-pointer min-h-[50px] px-4 py-3 rounded-2xl hover:bg-slate-100 hover:text-[#C2410C] active:bg-slate-200 transition-colors flex items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F2942]"
+            className="cursor-pointer min-h-[48px] px-3 py-2.5 rounded-xl hover:bg-neutral-100 hover:text-[#C2410C] active:bg-neutral-200 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D1D1B]"
           >
-            Tu primera visita
+            Primera visita
           </button>
-          <button 
+          <button
             type="button"
             onClick={() => scrollToSection('audifonos')}
-            className="cursor-pointer min-h-[50px] px-4 py-3 rounded-2xl hover:bg-slate-100 hover:text-[#C2410C] active:bg-slate-200 transition-colors flex items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F2942]"
+            className="cursor-pointer min-h-[48px] px-3 py-2.5 rounded-xl hover:bg-neutral-100 hover:text-[#C2410C] active:bg-neutral-200 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D1D1B]"
           >
-            Audífonos Phonak
+            Audífonos
           </button>
-          <button 
+          <button
             type="button"
             onClick={() => scrollToSection('equipo')}
-            className="cursor-pointer min-h-[50px] px-4 py-3 rounded-2xl hover:bg-slate-100 hover:text-[#C2410C] active:bg-slate-200 transition-colors flex items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F2942]"
+            className="cursor-pointer min-h-[48px] px-3 py-2.5 rounded-xl hover:bg-neutral-100 hover:text-[#C2410C] active:bg-neutral-200 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D1D1B]"
           >
             Equipo
           </button>
-          <button 
+          <button
             type="button"
             onClick={() => scrollToSection('contacto')}
-            className="cursor-pointer min-h-[50px] px-4 py-3 rounded-2xl hover:bg-slate-100 hover:text-[#C2410C] active:bg-slate-200 transition-colors flex items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F2942]"
+            className="cursor-pointer min-h-[48px] px-3 py-2.5 rounded-xl hover:bg-neutral-100 hover:text-[#C2410C] active:bg-neutral-200 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D1D1B]"
           >
-            Contacto y Horario
+            Contacto
           </button>
         </nav>
 
-        {/* Botones de LLAMADA DIRECTA: Grandes y cómodos para tocar sin esfuerzo */}
-        <div className="hidden sm:flex items-center gap-2.5 shrink-0">
-          {/* Teléfono Fijo */}
+        {/* Acciones a la derecha: teléfonos compactos en pantallas medianas/grandes + botón menú */}
+        <div className="flex items-center gap-2 shrink-0">
           <a
             href="tel:+34968022960"
-            className="cursor-pointer min-h-[50px] inline-flex items-center gap-2 bg-[#0F2942] hover:bg-slate-800 text-white font-black text-sm sm:text-base px-4 sm:px-5 py-3 rounded-2xl transition-all shadow-xs hover:shadow active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F2942]"
+            className="cursor-pointer hidden md:inline-flex min-h-[46px] items-center gap-2 bg-[#1D1D1B] hover:bg-neutral-800 text-white font-extrabold text-sm px-3.5 py-2.5 rounded-xl transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D1D1B]"
             aria-label="Llamar al teléfono fijo 968 02 29 60"
-            title="Llamar al teléfono fijo"
           >
-            <IconPhone className="w-5 h-5 text-amber-300" aria-hidden="true" />
-            <span>968 02 29 60</span>
+            <IconPhone className="w-4 h-4 text-[#E99229] shrink-0" aria-hidden="true" />
+            <span className="tabular-nums">968 02 29 60</span>
           </a>
 
-          {/* Teléfono Móvil / WhatsApp - Contraste alto con fondo esmeralda profundo #065F46 */}
           <a
             href="https://wa.me/34611085841"
             target="_blank"
             rel="noopener noreferrer"
-            className="cursor-pointer min-h-[50px] inline-flex items-center gap-2 bg-[#065F46] hover:bg-[#044E39] text-white font-black text-sm sm:text-base px-4 sm:px-5 py-3 rounded-2xl transition-all shadow-xs hover:shadow active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#065F46]"
+            className="cursor-pointer hidden lg:inline-flex min-h-[46px] items-center gap-2 bg-[#065F46] hover:bg-[#044E39] text-white font-extrabold text-sm px-3.5 py-2.5 rounded-xl transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#065F46]"
             aria-label="Escribir o llamar por WhatsApp al 611 08 58 41"
-            title="WhatsApp o móvil 611 08 58 41"
           >
-            <IconMobile className="w-5 h-5 text-white" aria-hidden="true" />
-            <span>611 08 58 41</span>
+            <IconMobile className="w-4 h-4 text-white shrink-0" aria-hidden="true" />
+            <span className="tabular-nums">611 08 58 41</span>
           </a>
-        </div>
 
-        {/* Botón de Menú Móvil con área táctil extra amplia (mínimo 52x52px) */}
-        <button
-          type="button"
-          className="cursor-pointer lg:hidden min-w-[52px] min-h-[52px] p-3 rounded-2xl text-[#0F2942] bg-slate-50 hover:bg-slate-100 active:bg-slate-200 border-2 border-slate-300 flex items-center justify-center transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F2942]"
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-expanded={menuOpen}
-          aria-label={menuOpen ? "Cerrar menú de navegación" : "Abrir menú de navegación"}
-        >
-          {menuOpen ? (
-            <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5} aria-hidden="true">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          ) : (
-            <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5} aria-hidden="true">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-            </svg>
-          )}
-        </button>
+          <button
+            type="button"
+            className="cursor-pointer xl:hidden min-w-[48px] min-h-[48px] p-2.5 rounded-xl text-[#1D1D1B] bg-neutral-50 hover:bg-neutral-100 active:bg-neutral-200 border-2 border-neutral-300 flex items-center justify-center transition-colors shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D1D1B]"
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-expanded={menuOpen}
+            aria-label={menuOpen ? 'Cerrar menú de navegación' : 'Abrir menú de navegación'}
+          >
+            {menuOpen ? (
+              <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5} aria-hidden="true">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            ) : (
+              <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5} aria-hidden="true">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            )}
+          </button>
+        </div>
       </div>
 
-      {/* Menú desplegable para móviles: Tarjetas táctiles grandes (mínimo 56px de altura) con clara separación */}
+      {/* Menú desplegable para pantallas menores de xl con objetivos táctiles amplios */}
       {menuOpen && (
-        <div className="lg:hidden px-4 sm:px-6 pt-3 pb-7 bg-white border-b-2 border-slate-300 shadow-2xl max-h-[85vh] overflow-y-auto">
-          <p className="text-xs font-black text-slate-600 uppercase tracking-wider mb-3 px-1">
-            Secciones principales:
-          </p>
-          <nav className="flex flex-col space-y-2.5">
+        <div className="xl:hidden px-4 sm:px-6 pt-2 pb-6 bg-white border-b-2 border-neutral-200 shadow-lg max-h-[82vh] overflow-y-auto">
+          <nav aria-label="Menú móvil" className="flex flex-col divide-y divide-neutral-200">
             <button
               type="button"
-              className="cursor-pointer min-h-[56px] w-full flex items-center justify-between px-4 py-3.5 rounded-2xl bg-slate-50 border-2 border-slate-300 text-left text-base sm:text-lg font-black text-[#0F2942] hover:bg-white hover:border-[#0F2942] active:bg-amber-100 active:scale-[0.99] transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F2942]"
+              className="cursor-pointer min-h-[54px] w-full flex items-center px-3 py-3.5 text-left text-base sm:text-lg font-extrabold text-[#1D1D1B] hover:bg-neutral-50 active:bg-neutral-100 transition-colors"
               onClick={() => scrollToSection('servicios')}
             >
-              <span>Servicios audiológicos</span>
-              <span className="w-8 h-8 rounded-xl bg-white border border-slate-300 flex items-center justify-center text-[#C2410C] font-black shrink-0 ml-2" aria-hidden="true">
-                ›
-              </span>
+              Servicios audiológicos
             </button>
 
             <button
               type="button"
-              className="cursor-pointer min-h-[56px] w-full flex items-center justify-between px-4 py-3.5 rounded-2xl bg-slate-50 border-2 border-slate-300 text-left text-base sm:text-lg font-black text-[#0F2942] hover:bg-white hover:border-[#0F2942] active:bg-amber-100 active:scale-[0.99] transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F2942]"
+              className="cursor-pointer min-h-[54px] w-full flex items-center px-3 py-3.5 text-left text-base sm:text-lg font-extrabold text-[#1D1D1B] hover:bg-neutral-50 active:bg-neutral-100 transition-colors"
               onClick={() => scrollToSection('primera-visita')}
             >
-              <span>Tu primera visita</span>
-              <span className="w-8 h-8 rounded-xl bg-white border border-slate-300 flex items-center justify-center text-[#C2410C] font-black shrink-0 ml-2" aria-hidden="true">
-                ›
-              </span>
+              Así es tu primera visita
             </button>
 
             <button
               type="button"
-              className="cursor-pointer min-h-[56px] w-full flex items-center justify-between px-4 py-3.5 rounded-2xl bg-slate-50 border-2 border-slate-300 text-left text-base sm:text-lg font-black text-[#0F2942] hover:bg-white hover:border-[#0F2942] active:bg-amber-100 active:scale-[0.99] transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F2942]"
+              className="cursor-pointer min-h-[54px] w-full flex items-center px-3 py-3.5 text-left text-base sm:text-lg font-extrabold text-[#1D1D1B] hover:bg-neutral-50 active:bg-neutral-100 transition-colors"
               onClick={() => scrollToSection('audifonos')}
             >
-              <span>Audífonos Phonak</span>
-              <span className="w-8 h-8 rounded-xl bg-white border border-slate-300 flex items-center justify-center text-[#C2410C] font-black shrink-0 ml-2" aria-hidden="true">
-                ›
-              </span>
+              Audífonos Phonak Audéo E
             </button>
 
             <button
               type="button"
-              className="cursor-pointer min-h-[56px] w-full flex items-center justify-between px-4 py-3.5 rounded-2xl bg-slate-50 border-2 border-slate-300 text-left text-base sm:text-lg font-black text-[#0F2942] hover:bg-white hover:border-[#0F2942] active:bg-amber-100 active:scale-[0.99] transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F2942]"
+              className="cursor-pointer min-h-[54px] w-full flex items-center px-3 py-3.5 text-left text-base sm:text-lg font-extrabold text-[#1D1D1B] hover:bg-neutral-50 active:bg-neutral-100 transition-colors"
               onClick={() => scrollToSection('equipo')}
             >
-              <span>Nuestro equipo profesional</span>
-              <span className="w-8 h-8 rounded-xl bg-white border border-slate-300 flex items-center justify-center text-[#C2410C] font-black shrink-0 ml-2" aria-hidden="true">
-                ›
-              </span>
+              Nuestro equipo
             </button>
 
             <button
               type="button"
-              className="cursor-pointer min-h-[56px] w-full flex items-center justify-between px-4 py-3.5 rounded-2xl bg-slate-50 border-2 border-slate-300 text-left text-base sm:text-lg font-black text-[#0F2942] hover:bg-white hover:border-[#0F2942] active:bg-amber-100 active:scale-[0.99] transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F2942]"
+              className="cursor-pointer min-h-[54px] w-full flex items-center px-3 py-3.5 text-left text-base sm:text-lg font-extrabold text-[#1D1D1B] hover:bg-neutral-50 active:bg-neutral-100 transition-colors"
               onClick={() => scrollToSection('contacto')}
             >
-              <span>Dónde estamos y horario</span>
-              <span className="w-8 h-8 rounded-xl bg-white border border-slate-300 flex items-center justify-center text-[#C2410C] font-black shrink-0 ml-2" aria-hidden="true">
-                ›
-              </span>
+              Contacto y horario
             </button>
 
             <a
               href="https://audiologiareal.com/"
               target="_blank"
               rel="noopener noreferrer"
-              className="cursor-pointer min-h-[56px] w-full flex items-center justify-between px-4 py-3.5 rounded-2xl bg-[#19303B] text-white border-2 border-[#ADD4BB]/50 text-left text-base sm:text-lg font-black hover:bg-[#12232b] active:scale-[0.99] transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ADD4BB]"
+              className="cursor-pointer min-h-[54px] w-full flex items-center gap-2.5 px-3 py-3.5 text-left text-base sm:text-lg font-extrabold text-[#19303B] hover:bg-neutral-50 transition-colors"
             >
-              <div className="flex items-center gap-2">
-                <IconRedReal className="w-5 h-5 text-[#ADD4BB] shrink-0" aria-hidden="true" />
-                <span>Red R.E.A.L. (audiologiareal.com)</span>
-              </div>
-              <svg viewBox="0 0 20 20" fill="currentColor" className="w-5 h-5 text-[#ADD4BB] shrink-0" aria-hidden="true">
-                <path fillRule="evenodd" d="M5.22 14.78a.75.75 0 0 0 1.06 0l7.22-7.22v5.69a.75.75 0 0 0 1.5 0v-7.5a.75.75 0 0 0-.75-.75h-7.5a.75.75 0 0 0 0 1.5h5.69l-7.22 7.22a.75.75 0 0 0 0 1.06Z" clipRule="evenodd" />
-              </svg>
+              <img
+                src="/images/logo-red-real.png"
+                alt=""
+                aria-hidden="true"
+                className="w-6 h-6 rounded-full object-contain shrink-0"
+              />
+              <span>Red R.E.A.L. (audiologiareal.com)</span>
             </a>
           </nav>
 
-          {/* Botones de llamada táctiles de gran tamaño (60px de altura) con máximo contraste */}
-          <div className="pt-5 mt-5 border-t-2 border-slate-200 space-y-3">
-            <p className="text-xs sm:text-sm font-black text-slate-800 uppercase tracking-wider text-center">
-              Llámanos para tu cita previa:
-            </p>
+          <div className="pt-4 mt-2 border-t border-neutral-200 grid grid-cols-1 sm:grid-cols-2 gap-3 md:hidden">
             <a
               href="tel:+34968022960"
-              className="cursor-pointer min-h-[58px] w-full flex items-center justify-center gap-3 bg-[#0F2942] hover:bg-slate-900 active:bg-slate-950 text-white py-4 px-5 rounded-2xl font-black text-base sm:text-lg shadow-md active:scale-[0.99] transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F2942]"
+              className="cursor-pointer min-h-[54px] flex items-center justify-center gap-2.5 bg-[#1D1D1B] text-white py-3.5 px-4 rounded-xl font-extrabold text-base"
             >
-              <IconPhone className="w-6 h-6 text-amber-300 shrink-0" aria-hidden="true" />
-              <span>Llamar al fijo: 968 02 29 60</span>
+              <IconPhone className="w-5 h-5 text-[#E99229] shrink-0" aria-hidden="true" />
+              <span className="tabular-nums">968 02 29 60</span>
             </a>
 
             <a
               href="https://wa.me/34611085841"
               target="_blank"
               rel="noopener noreferrer"
-              className="cursor-pointer min-h-[58px] w-full flex items-center justify-center gap-3 bg-[#065F46] hover:bg-[#044E39] active:bg-[#033b2b] text-white py-4 px-5 rounded-2xl font-black text-base sm:text-lg shadow-md active:scale-[0.99] transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#065F46]"
+              className="cursor-pointer min-h-[54px] flex items-center justify-center gap-2.5 bg-[#065F46] text-white py-3.5 px-4 rounded-xl font-extrabold text-base"
             >
-              <IconMobile className="w-6 h-6 text-white shrink-0" aria-hidden="true" />
-              <span>Móvil / WhatsApp: 611 08 58 41</span>
+              <IconMobile className="w-5 h-5 text-white shrink-0" aria-hidden="true" />
+              <span className="tabular-nums">WhatsApp 611 08 58 41</span>
             </a>
           </div>
         </div>
