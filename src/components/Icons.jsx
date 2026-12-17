@@ -1,51 +1,118 @@
-import React from 'react';
+import React, { useId } from 'react';
 
-// Icono Teléfono (Ant Design TwoTone / Phone)
+// Icono Teléfono Fijo (andrsrxn/icons)
 export function IconPhone({ className = "w-6 h-6", ...props }) {
   return (
-    <svg 
-      xmlns="http://www.w3.org/2000/svg" 
-      viewBox="0 0 1024 1024" 
-      className={className} 
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      className={className}
+      fill="none"
+      {...props}
+    >
+      <g fill="none">
+        <path
+          fill="currentColor"
+          d="M10.77 14.3L9.7 13.21c-.78-.78-1.17-1.16-1.32-1.64a2 2 0 0 1-.08-.67c.02-.5.3-.98.86-1.92c.43-.73.65-1.1.7-1.5a2 2 0 0 0 0-.54a4 4 0 0 0-.69-1.49L7.8 3.08c-.47-.8-.7-1.2-1.1-1.31s-.8.12-1.61.58l-1.14.64c-.46.26-.69.4-.93.68c-.24.3-.3.48-.4.83c-.63 1.97-1.22 6.7 4.47 12.4c5.69 5.68 10.42 5.11 12.4 4.49c.36-.12.54-.17.83-.41c.3-.24.43-.48.7-.94l.63-1.14c.46-.8.69-1.21.58-1.61s-.51-.63-1.32-1.1l-2.4-1.4c-.72-.41-1.08-.62-1.47-.68a2 2 0 0 0-.57 0c-.4.06-.75.28-1.47.7c-.93.57-1.4.85-1.9.87a2 2 0 0 1-.7-.08c-.47-.15-.85-.54-1.62-1.3"
+          opacity=".2"
+        />
+        <path
+          stroke="currentColor"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="1.5"
+          d="m10.02 13.46l.43.43c.54.54.8.8 1.1.99a3 3 0 0 0 2.5.3c.33-.1.66-.3 1.32-.68c.33-.2.5-.3.67-.37a2 2 0 0 1 1.37 0c.18.05.35.15.69.35l1.53.9c1.16.67 1.75 1 2.01 1.53a2 2 0 0 1 .22.8c.04.59-.3 1.17-.95 2.35c-.18.31-.27.47-.46.66a2 2 0 0 1-.86.51c-1.88.64-6.7 1.38-12.5-4.43S2.03 6.18 2.67 4.3c.08-.22.11-.32.26-.54c.05-.08.19-.24.25-.31c.2-.19.35-.27.66-.45C5 2.34 5.6 2 6.18 2.04a2 2 0 0 1 .81.22c.52.27.86.85 1.53 2.01L9.4 5.8c.2.34.3.52.37.7a2 2 0 0 1 0 1.34c-.07.17-.17.35-.38.7c-.4.66-.6 1-.7 1.33a3 3 0 0 0 .32 2.47c.18.3.46.57 1 1.13"
+        />
+      </g>
+    </svg>
+  );
+}
+
+// Icono Teléfono Móvil (IconPark TwoTone)
+export function IconMobile({ className = "w-6 h-6", ...props }) {
+  const maskId = useId();
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 48 48"
+      className={className}
+      fill="none"
+      {...props}
+    >
+      <defs>
+        <mask id={maskId}>
+          <g fill="none" stroke="#fff" strokeWidth="4">
+            <rect width="26" height="40" x="11" y="4" fill="#555" rx="3" />
+            <path strokeLinecap="round" strokeLinejoin="round" d="M22 10h4m-6 28h8" />
+          </g>
+        </mask>
+      </defs>
+      <path fill="currentColor" d="M0 0h48v48H0z" mask={`url(#${maskId})`} />
+    </svg>
+  );
+}
+
+// Icono WhatsApp (Material Design Icons)
+export function IconWhatsApp({ className = "w-6 h-6", ...props }) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      className={className}
       fill="currentColor"
       {...props}
     >
-      <path 
-        fill="currentColor" 
-        fillOpacity=".15" 
-        d="M721.7 184.9L610.9 295.8l120.8 120.7l-8 21.6A481.29 481.29 0 0 1 438 723.9l-21.6 8l-.9-.9l-119.8-120l-110.8 110.9l104.5 104.5c10.8 10.7 26 15.7 40.8 13.2c117.9-19.5 235.4-82.9 330.9-178.4s158.9-213.1 178.4-331c2.5-14.8-2.5-30-13.3-40.8z"
-      />
-      <path 
-        fill="currentColor" 
-        d="M877.1 238.7L770.6 132.3c-13-13-30.4-20.3-48.8-20.3s-35.8 7.2-48.8 20.3L558.3 246.8c-13 13-20.3 30.5-20.3 48.9c0 18.5 7.2 35.8 20.3 48.9l89.6 89.7a405.5 405.5 0 0 1-86.4 127.3c-36.7 36.9-79.6 66-127.2 86.6l-89.6-89.7c-13-13-30.4-20.3-48.8-20.3a68.2 68.2 0 0 0-48.8 20.3L132.3 673c-13 13-20.3 30.5-20.3 48.9c0 18.5 7.2 35.8 20.3 48.9l106.4 106.4c22.2 22.2 52.8 34.9 84.2 34.9c6.5 0 12.8-.5 19.2-1.6c132.4-21.8 263.8-92.3 369.9-198.3C818 606 888.4 474.6 910.4 342.1c6.3-37.6-6.3-76.3-33.3-103.4m-37.6 91.5c-19.5 117.9-82.9 235.5-178.4 331s-213 158.9-330.9 178.4c-14.8 2.5-30-2.5-40.8-13.2L184.9 721.9L295.7 611l119.8 120l.9.9l21.6-8a481.29 481.29 0 0 0 285.7-285.8l8-21.6l-120.8-120.7l110.8-110.9l104.5 104.5c10.8 10.8 15.8 26 13.3 40.8"
+      <path
+        fill="currentColor"
+        d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91c0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.23 8.23 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23c-1.48 0-2.93-.39-4.19-1.15l-.3-.17l-3.12.82l.83-3.04l-.2-.32a8.2 8.2 0 0 1-1.26-4.38c.01-4.54 3.7-8.24 8.25-8.24M8.53 7.33c-.16 0-.43.06-.66.31c-.22.25-.87.86-.87 2.07c0 1.22.89 2.39 1 2.56c.14.17 1.76 2.67 4.25 3.73c.59.27 1.05.42 1.41.53c.59.19 1.13.16 1.56.1c.48-.07 1.46-.6 1.67-1.18s.21-1.07.15-1.18c-.07-.1-.23-.16-.48-.27c-.25-.14-1.47-.74-1.69-.82c-.23-.08-.37-.12-.56.12c-.16.25-.64.81-.78.97c-.15.17-.29.19-.53.07c-.26-.13-1.06-.39-2-1.23c-.74-.66-1.23-1.47-1.38-1.72c-.12-.24-.01-.39.11-.5c.11-.11.27-.29.37-.44c.13-.14.17-.25.25-.41c.08-.17.04-.31-.02-.43c-.06-.11-.56-1.35-.77-1.84c-.2-.48-.4-.42-.56-.43c-.14 0-.3-.01-.47-.01"
       />
     </svg>
   );
 }
 
-// Icono Móvil / Dispositivo (Ant Design Mobile)
-export function IconMobile({ className = "w-6 h-6", ...props }) {
+// Icono Venir Acompañado / Familiares (andrsrxn/icons)
+export function IconAcompanado({ className = "w-6 h-6", ...props }) {
   return (
-    <svg 
-      xmlns="http://www.w3.org/2000/svg" 
-      viewBox="0 0 1024 1024" 
-      className={className} 
-      fill="currentColor"
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      className={className}
+      fill="none"
       {...props}
     >
-      <path 
-        fill="currentColor" 
-        d="M744 64H280c-35.3 0-64 28.7-64 64v768c0 35.3 28.7 64 64 64h464c35.3 0 64-28.7 64-64V128c0-35.3-28.7-64-64-64m-8 824H288V136h448z"
-      />
-      <path 
-        fill="currentColor" 
-        fillOpacity=".15" 
-        d="M288 888h448V136H288zm224-142c22.1 0 40 17.9 40 40s-17.9 40-40 40s-40-17.9-40-40s17.9-40 40-40"
-      />
-      <path 
-        fill="currentColor" 
-        d="M472 786a40 40 0 1 0 80 0a40 40 0 1 0-80 0"
-      />
+      <g fill="none">
+        <path
+          fill="currentColor"
+          d="M14.93 18.87h7c-.79-4.54-3.38-7.93-7.35-7.93c-1.42.13-1.36.93-2.67 2.67c-.71.7-1.75 1.39-.62 1.97a12 12 0 0 1 3.64 3.29"
+          opacity=".2"
+        />
+        <path
+          fill="currentColor"
+          d="M20.02 6.7a4.88 4.88 0 0 1-5.97 4.74c0-1.95-2.32-4.98-2.32-4.98s-1.45-.22-1.42-.44a4.88 4.88 0 0 1 9.7.67"
+          opacity=".2"
+        />
+        <path
+          stroke="currentColor"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="1.5"
+          d="M10.47 5.62a4.6 4.6 0 0 1 4.67-3.8a4.88 4.88 0 1 1-1.39 9.54"
+        />
+        <path
+          stroke="currentColor"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="1.5"
+          d="M13.82 10.28a4.8 4.8 0 1 0-9.61 0a4.8 4.8 0 0 0 9.6 0"
+        />
+        <path
+          stroke="currentColor"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="1.5"
+          d="M1.91 22.18a7.1 7.1 0 0 1 14.2 0m6.16-3.51a7.1 7.1 0 0 0-7.1-7.1c-.63 0-1 .06-1.57.2"
+        />
+      </g>
     </svg>
   );
 }
@@ -77,20 +144,59 @@ export function IconCheck({ className = "w-6 h-6", ...props }) {
   );
 }
 
-// Icono Exploración Audiológica (Lupa de inspección / exploración)
+// Icono Exploración Audiológica (Kubai Two-tone)
 export function IconExploracionAudiologica({ className = "w-6 h-6", ...props }) {
+  const maskInnerId = useId();
+  const maskOuterId = useId();
   return (
-    <svg 
-      xmlns="http://www.w3.org/2000/svg" 
-      viewBox="0 0 1024 1024" 
-      className={className} 
-      fill="currentColor"
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 16 16"
+      className={className}
+      fill="none"
       {...props}
     >
-      <path 
-        fill="currentColor" 
-        d="M909.6 854.5L649.9 594.8C690.2 542.7 712 479 712 412c0-80.2-31.3-155.4-87.9-212.1S492.1 112 412 112s-155.5 31.3-212.1 87.9C143.2 256.5 112 331.8 112 412c0 80.1 31.3 155.5 87.9 212.1C256.5 680.8 331.8 712 412 712c67 0 130.6-21.8 182.7-62l259.7 259.6a8.2 8.2 0 0 0 11.6 0l43.6-43.5a8.2 8.2 0 0 0 0-11.6M570.4 570.4C528 612.7 471.8 636 412 636s-116-23.3-158.4-65.6C211.3 528 188 471.8 188 412s23.3-116.1 65.6-158.4C296 211.3 352.2 188 412 188s116.1 23.2 158.4 65.6S636 352.2 636 412s-23.3 116.1-65.6 158.4"
-      />
+      <g fill="none">
+        <defs>
+          <mask id={maskInnerId} width="20" height="20" x="-2" y="-2" maskUnits="userSpaceOnUse">
+            <rect width="20" height="20" x="-2" y="-2" fill="#fff" />
+            <path
+              fill="#000"
+              stroke="#000"
+              strokeLinejoin="round"
+              strokeWidth="2"
+              d="M1 6.75A5.75 5.75 0 1 1 12.5 6.75A5.75 5.75 0 1 1 1 6.75Z"
+            />
+          </mask>
+          <mask id={maskOuterId} width="20" height="20" x="-2" y="-2" maskUnits="userSpaceOnUse">
+            <rect width="20" height="20" x="-2" y="-2" fill="#fff" />
+            <path
+              fill="#000"
+              d="M1 6.75A5.75 5.75 0 1 1 12.5 6.75A5.75 5.75 0 1 1 1 6.75Z"
+            />
+          </mask>
+        </defs>
+        <g mask={`url(#${maskOuterId})`}>
+          <g mask={`url(#${maskInnerId})`}>
+            <path
+              fill="currentColor"
+              d="M10.379 10.379C10.867 9.891 11.658 9.891 12.146 10.379L14.621 12.854C15.109 13.342 15.109 14.133 14.621 14.621L14.621 14.621C14.133 15.109 13.342 15.109 12.854 14.621L10.379 12.146C9.891 11.658 9.891 10.867 10.379 10.379Z"
+            />
+          </g>
+        </g>
+        <path
+          fill="currentColor"
+          d="M1 6.75A5.75 5.75 0 1 1 12.5 6.75A5.75 5.75 0 1 1 1 6.75Z"
+          opacity=".4"
+        />
+        <path
+          stroke="currentColor"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="1.25"
+          d="M4 7A3 3 0 0 1 7 4"
+        />
+      </g>
     </svg>
   );
 }

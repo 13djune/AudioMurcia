@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { IconPhone, IconMobile, IconCalendar } from './Icons';
+import { IconPhone, IconWhatsApp, IconCalendar } from './Icons';
 
 function Header({ isLargeFont, onToggleFontSize }) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -144,7 +144,7 @@ function Header({ isLargeFont, onToggleFontSize }) {
             className="cursor-pointer hidden lg:inline-flex min-h-[46px] items-center gap-2 bg-[#065F46] hover:bg-[#044E39] text-white font-extrabold text-sm px-3.5 py-2.5 rounded-xl transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#065F46]"
             aria-label="Escribir o llamar por WhatsApp al 611 08 58 41"
           >
-            <IconMobile className="w-4 h-4 text-white shrink-0" aria-hidden="true" />
+            <IconWhatsApp className="w-4 h-4 text-white shrink-0" aria-hidden="true" />
             <span className="tabular-nums">611 08 58 41</span>
           </a>
 
@@ -243,7 +243,7 @@ function Header({ isLargeFont, onToggleFontSize }) {
               rel="noopener noreferrer"
               className="cursor-pointer min-h-[54px] flex items-center justify-center gap-2.5 bg-[#065F46] text-white py-3.5 px-4 rounded-xl font-extrabold text-base"
             >
-              <IconMobile className="w-5 h-5 text-white shrink-0" aria-hidden="true" />
+              <IconWhatsApp className="w-5 h-5 text-white shrink-0" aria-hidden="true" />
               <span className="tabular-nums">WhatsApp 611 08 58 41</span>
             </a>
           </div>

@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import {
   IconPhone,
   IconMobile,
+  IconWhatsApp,
+  IconAcompanado,
   IconCheck,
   IconExploracionAudiologica,
   IconAudifonos,
@@ -78,7 +80,7 @@ function Home() {
                 <span><strong>30 días de prueba</strong> en tu día a día</span>
               </li>
               <li className="flex items-center gap-2">
-                <IconCheck className="w-4 h-4 text-[#1D1D1B] shrink-0" aria-hidden="true" />
+                <IconAcompanado className="w-5 h-5 text-[#1D1D1B] shrink-0" aria-hidden="true" />
                 <span><strong>Puedes venir con acompañante</strong></span>
               </li>
             </ul>
@@ -218,7 +220,7 @@ function Home() {
 
           <div className="mt-10 bg-white border-2 border-[#1D1D1B]/20 rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center gap-4">
             <span className="w-11 h-11 rounded-xl bg-[#1D1D1B] text-[#E99229] flex items-center justify-center shrink-0" aria-hidden="true">
-              <IconCheck className="w-6 h-6 text-[#E99229]" />
+              <IconAcompanado className="w-6 h-6 text-[#E99229]" />
             </span>
             <div>
               <p className="text-base sm:text-lg font-extrabold text-[#1D1D1B]">
@@ -558,9 +560,10 @@ function Home() {
                   href="https://wa.me/34611085841"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="cursor-pointer min-h-[44px] inline-flex items-center justify-center bg-[#065F46] hover:bg-[#044E39] text-white font-extrabold text-sm sm:text-base px-5 py-2.5 rounded-xl transition-colors"
+                  className="cursor-pointer min-h-[44px] inline-flex items-center justify-center gap-2 bg-[#065F46] hover:bg-[#044E39] text-white font-extrabold text-sm sm:text-base px-5 py-2.5 rounded-xl transition-colors"
                 >
-                  Escribir por WhatsApp
+                  <IconWhatsApp className="w-5 h-5 text-white shrink-0" aria-hidden="true" />
+                  <span>Escribir por WhatsApp</span>
                 </a>
               </div>
             </div>
@@ -584,7 +587,7 @@ function Home() {
           rel="noopener noreferrer"
           className="cursor-pointer min-h-[46px] flex-1 flex items-center justify-center gap-2 bg-[#065F46] text-white font-extrabold text-sm py-2.5 rounded-xl"
         >
-          <IconMobile className="w-4 h-4 text-white shrink-0" aria-hidden="true" />
+          <IconWhatsApp className="w-4 h-4 text-white shrink-0" aria-hidden="true" />
           <span>WhatsApp</span>
         </a>
       </aside>
