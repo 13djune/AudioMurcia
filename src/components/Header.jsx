@@ -30,7 +30,7 @@ function Header({ isLargeFont, onToggleFontSize }) {
           <div className="flex items-center gap-2 min-w-0">
             <IconCalendar className="w-4 h-4 text-[#E99229] shrink-0" aria-hidden="true" />
             <span className="font-semibold text-white truncate">
-              Las Torres de Cotillas, Murcia — <strong className="text-[#E99229] font-extrabold">Lunes a Jueves</strong> (viernes cerrado)
+              Las Torres de Cotillas, Murcia — <strong className="text-[#E99229] font-extrabold">Lunes a jueves</strong> de 9:30 a 13:30 y de 17:00 a 20:00
             </span>
           </div>
 

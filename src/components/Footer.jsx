@@ -29,7 +29,7 @@ function Footer() {
               <p className="font-bold text-white">Avenida Reyes Católicos, 27</p>
               <p>30565 Las Torres de Cotillas, Murcia</p>
               <p className="pt-1">
-                Lunes a jueves, de 9:30 a 13:30 y de 16:30 a 19:30. Viernes a domingo cerrado.
+                Lunes a jueves, de 9:30 a 13:30 y de 17:00 a 20:00.
               </p>
               <p className="pt-1">
                 <a

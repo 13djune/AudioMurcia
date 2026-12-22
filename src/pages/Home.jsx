@@ -123,7 +123,7 @@ function Home() {
               Exploración audiológica
             </h3>
             <p className="text-sm sm:text-base text-slate-800 leading-relaxed font-medium">
-              <strong>Pruebas indoloras</strong> explicadas con calma en consulta.
+              <strong>Audiometría y pruebas completas</strong> explicadas con calma en consulta.
             </p>
           </div>
 
@@ -140,10 +140,10 @@ function Home() {
           <div className="border-t-2 border-[#1D1D1B] pt-5 space-y-2.5">
             <IconTapones className="w-7 h-7 text-[#C2410C]" aria-hidden="true" />
             <h3 className="text-lg sm:text-xl font-extrabold text-[#1D1D1B]">
-              Tapones a medida
+              Moldes a medida
             </h3>
             <p className="text-sm sm:text-base text-slate-800 leading-relaxed font-medium">
-              <strong>Moldes personalizados</strong> para agua y descanso.
+              <strong>Moldes a medida personalizados</strong> de baño, antirruido, descanso y más.
             </p>
           </div>
 
@@ -153,7 +153,7 @@ function Home() {
               Ayudas para la TV
             </h3>
             <p className="text-sm sm:text-base text-slate-800 leading-relaxed font-medium">
-              Audio del televisor <strong>directo a tus audífonos</strong>.
+              <strong>Conectividad directa a los audífonos</strong> para escuchar la televisión con claridad.
             </p>
           </div>
         </div>
@@ -186,7 +186,7 @@ function Home() {
                   Te escuchamos con calma
                 </h3>
                 <p className="text-sm text-slate-800 leading-relaxed font-medium">
-                  Hablamos sobre cómo oyes en comidas familiares, en la calle o con la televisión.
+                  Hablamos sobre cómo entiendes en comidas familiares, en la calle o con la televisión.
                 </p>
               </li>
 
@@ -199,7 +199,7 @@ function Home() {
                   Medimos tu audición
                 </h3>
                 <p className="text-sm text-slate-800 leading-relaxed font-medium">
-                  Hacemos una <strong>otoscopia y audiometría indolora</strong> y te explicamos el resultado con claridad.
+                  Hacemos una <strong>otoscopia y audiometría</strong> y te explicamos el resultado con claridad.
                 </p>
               </li>
 
@@ -407,13 +407,13 @@ function Home() {
             <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6">
               <img
                 src="/images/belen-chacon.jpeg"
-                alt="Belén Chacón, audióloga y audioprotesista titular en AudioMurcia"
+                alt="Belén Chacón, audioprotesista y enfermera en AudioMurcia"
                 className="w-44 h-48 sm:w-48 sm:h-52 rounded-2xl object-cover object-top border border-slate-300 shrink-0"
                 loading="lazy"
               />
               <div className="text-center sm:text-left space-y-2 pt-1">
                 <h3 className="text-2xl font-extrabold text-[#1D1D1B]">Belén Chacón</h3>
-                <p className="text-sm font-bold text-[#C2410C]">Audióloga y audioprotesista titular</p>
+                <p className="text-sm font-bold text-[#C2410C]">Audioprotesista y enfermera</p>
                 <p className="text-sm sm:text-base text-slate-800 leading-relaxed font-medium">
                   Te acompaña en cada revisión y ajuste con <strong>trato cercano y explicaciones claras</strong>.
                 </p>
@@ -423,13 +423,13 @@ function Home() {
             <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6">
               <img
                 src="/images/francisco-gambin.jpeg"
-                alt="Francisco Gambín, audiólogo clínico en AudioMurcia"
+                alt="Francisco Gambín, audioprotesista en AudioMurcia"
                 className="w-44 h-48 sm:w-48 sm:h-52 rounded-2xl object-cover object-top border border-slate-300 shrink-0"
                 loading="lazy"
               />
               <div className="text-center sm:text-left space-y-2 pt-1">
                 <h3 className="text-2xl font-extrabold text-[#1D1D1B]">Francisco Gambín</h3>
-                <p className="text-sm font-bold text-[#1D1D1B]">Audiólogo clínico especialista en calibración</p>
+                <p className="text-sm font-bold text-[#1D1D1B]">Audioprotesista</p>
                 <p className="text-sm sm:text-base text-slate-800 leading-relaxed font-medium">
                   Encargado del <strong>ajuste acústico preciso</strong> para un sonido cómodo y natural.
                 </p>
@@ -517,7 +517,7 @@ function Home() {
             <p className="flex items-start sm:items-center gap-2.5 text-sm sm:text-base text-neutral-100 font-bold">
               <IconCalendar className="w-5 h-5 text-[#E99229] shrink-0 mt-0.5 sm:mt-0" aria-hidden="true" />
               <span>
-                <strong className="text-[#E99229]">Lunes a jueves</strong>, de 9:30 a 13:30 y de 16:30 a 19:30. Viernes a domingo cerrado.
+                <strong className="text-[#E99229]">Lunes a jueves</strong>, de 9:30 a 13:30 y de 17:00 a 20:00.
               </span>
             </p>
           </div>
