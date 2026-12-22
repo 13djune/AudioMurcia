@@ -422,9 +422,8 @@ function Home() {
 
             <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6">
               <img
-                src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=600&q=80"
+                src="/images/francisco-gambin.jpeg"
                 alt="Francisco Gambín, audiólogo clínico en AudioMurcia"
-                referrerPolicy="no-referrer"
                 className="w-44 h-48 sm:w-48 sm:h-52 rounded-2xl object-cover object-top border border-slate-300 shrink-0"
                 loading="lazy"
               />
